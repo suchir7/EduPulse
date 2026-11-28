@@ -1,0 +1,66 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "*"
+                allowedMethods: [GET, POST, PUT, DELETE, PATCH, OPTIONS]
+                allowedHeaders: "*"
+          routes:
+            - id: auth-service
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/auth/**
+            - id: oauth2-authorization
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/oauth2/**
+            - id: oauth2-callback
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/login/oauth2/**
+            - id: student-service
+              uri: lb://STUDENT-SERVICE
+              predicates:
+                - Path=/students/**
+            - id: attendance-service
+              uri: lb://ATTENDANCE-SERVICE
+              predicates:
+                - Path=/attendance/**
+            - id: result-service
+              uri: lb://RESULT-SERVICE
+              predicates:
+                - Path=/results/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: ${JWT_SECRET:edupulse-super-secret-key-change-me-in-prod-32bytes}
+  expiration-ms: 3600000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO

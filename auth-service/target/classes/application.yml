@@ -1,0 +1,49 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:h2:mem:authdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  h2:
+    console:
+      enabled: true
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: ${GITHUB_CLIENT_ID:}
+            client-secret: ${GITHUB_CLIENT_SECRET:}
+            scope: read:user, user:email
+            redirect-uri: ${GITHUB_REDIRECT_URI:http://localhost:8080/login/oauth2/code/github}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+# Must match api-gateway's jwt.secret exactly - the gateway validates tokens
+# this service issues.
+# Create a GitHub OAuth App and set GITHUB_CLIENT_ID/GITHUB_CLIENT_SECRET.
+# Register this exact callback URL in GitHub: http://localhost:8080/login/oauth2/code/github
+# GitHub login entry point through the gateway: http://localhost:8080/oauth2/authorization/github
+jwt:
+  secret: ${JWT_SECRET:edupulse-super-secret-key-change-me-in-prod-32bytes}
+  expiration-ms: 3600000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
