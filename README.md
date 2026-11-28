@@ -13,7 +13,7 @@ Performance Management Platform* problem statement: JWT auth, dynamic
 service registration via Eureka, load-balanced routing via an API Gateway,
 and an `Attendance -> Student -> Result` inter-service chain.
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full design and a
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full design and A
 diagram, and the rubric mapping table at the bottom of that file.
 
 ## GitHub Login
